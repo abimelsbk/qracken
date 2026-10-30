@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRacken Meeting Camera Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #202124;
+      background: #fff;
+    }
+
+    .topbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 30px;
+    }
+
+    .top-note {
+      font-size: 13px;
+      color: #5f6368;
+      text-align: right;
+    }
+
+    .layout {
+      max-width: 1450px;
+      margin: 48px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(300px, .9fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .preview {
+      min-height: 440px;
+      border-radius: 18px;
+      background: #202124;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-title {
+      position: absolute;
+      z-index: 2;
+      top: 20px;
+      left: 22px;
+      font-size: 14px;
+    }
+
+    .preview-content {
+      text-align: center;
+      padding: 36px;
+      max-width: 650px;
+    }
+
+    .preview-content h2 {
+      font-size: 26px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .preview-content p {
+      line-height: 1.5;
+    }
+
+    video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      object-fit: cover;
+    }
+
+    button {
+      border: 0;
+      border-radius: 28px;
+      padding: 14px 22px;
+      background: #0b57d0;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #188038;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .right-panel {
+      text-align: center;
+    }
+
+    .right-panel h1 {
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 400;
+    }
+
+    .right-panel>p {
+      color: #5f6368;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .disclosure {
+      margin: 22px 0;
+      padding: 16px;
+      background: #f8fafd;
+      border: 1px solid #dadce0;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .status {
+      min-height: 42px;
+      color: #5f6368;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .bottom-note {
+      max-width: 850px;
+      margin: 32px auto;
+      padding: 0 20px;
+      color: #5f6368;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+
+      .preview,
+      video {
+        min-height: 320px;
+      }
+
+      .topbar {
+        padding: 14px 16px;
+      }
+
+      .brand {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 48 36" aria-hidden="true">
+        <rect x="2" y="5" width="29" height="26" rx="7" fill="#1a73e8" />
+        <path d="M31 13 L45 5 V31 L31 23 Z" fill="#4285f4" />
+      </svg>
+      <span>QRacken Meeting Demo</span>
+    </div>
+    <div class="top-note">Authorized security-awareness exercise</div>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div class="preview">
+        <div class="preview-title">Camera permission test</div>
+        <div class="preview-content" id="preview-content">
+          <h2>Do you want to enable your camera for this demonstration?</h2>
+          <p>Select the button to request camera access and capture five sample frames. The images remain in this
+            browser until you separately consent to submit them. Microphone audio is not recorded.</p>
+          <button type="button" id="allow-camera">Allow camera (capture 5 images)</button>
+        </div>
+        <video id="camera-preview" autoplay playsinline muted hidden></video>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <h1>Review before submitting</h1>
+      <p>This demonstration captures five frames after camera access is granted. Images are not uploaded unless you
+        explicitly submit them.</p>
+      <div class="disclosure">
+        <strong>Photo collection notice</strong>
+        <p>If you choose to submit, the five captured images will be uploaded to the QRacken server for this authorized
+          exercise. Server request metadata may also be processed.</p>
+        <p>Camera permission does not itself authorize photo submission. You can decline by leaving this page.</p>
+      </div>
+      <form id="photo-form" method="post" action="/camera-submit/{{ campaign.slug }}" enctype="multipart/form-data">
+        <button type="submit" class="secondary" id="submit-five" disabled>I consent and submit 5 images</button>
+      </form>
+      <p class="status" id="status-message" role="status" aria-live="polite">Select the camera button to begin. You will
+        be asked by your browser to grant camera access.</p>
+    </aside>
+  </main>
+
+  <p class="bottom-note">QRacken is an independent awareness demonstration and is not affiliated with Google Meet.
+    Camera access is controlled by your browser.</p>
+
+  <script>
+    (() => {
+      const allowButton = document.getElementById("allow-camera");
+      const previewContent = document.getElementById("preview-content");
+      const video = document.getElementById("camera-preview");
+      const status = document.getElementById("status-message");
+      const submitButton = document.getElementById("submit-five");
+      const form = document.getElementById("photo-form");
+
+      let stream = null;
+      let frames = [];
+      let capturing = false;
+      let submitting = false;
+
+      function stopCamera() {
+        if (stream) {
+          stream.getTracks().forEach(track => track.stop());
+          stream = null;
+        }
+        video.srcObject = null;
+      }
+
+      allowButton.addEventListener("click", async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          status.textContent = "Camera access is unavailable in this context. Open this page through localhost or HTTPS in a supported browser.";
+          return;
+        }
+        if (capturing) return;
+
+        allowButton.disabled = true;
+        allowButton.textContent = "Waiting for camera permission…";
+        status.textContent = "Your browser should show a camera permission prompt. If no prompt appears, check the site's camera permission settings.";
+
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({video: true, audio: false});
+          video.srcObject = stream;
+          video.hidden = false;
+          await video.play();
+          previewContent.hidden = true;
+
+          capturing = true;
+          frames = [];
+          submitButton.disabled = true;
+
+          // Wait briefly for the browser to provide actual video dimensions.
+          for (let attempt = 0; attempt < 20 && (!video.videoWidth || !video.videoHeight); attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 250));
+          }
+          if (!video.videoWidth || !video.videoHeight) {
+            throw new Error("The camera opened, but no video frames became available. Check whether another app is using the camera.");
+          }
+
+          const canvas = document.createElement("canvas");
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("Canvas is unavailable in this browser.");
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+
+          for (let i = 0; i < 5; i++) {
+            status.textContent = `Capturing image ${i + 1} of 5… Images stay in this browser until you submit them.`;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.85));
+            if (!blob) throw new Error(`Could not create image ${i + 1}.`);
+            frames.push(blob);
+            if (i < 4) await new Promise(resolve => setTimeout(resolve, 1000));
+          }
+
+          status.textContent = "Five images captured locally. Choose “I consent and submit 5 images” only if you want to upload them.";
+          submitButton.disabled = false;
+          allowButton.textContent = "Captured 5 images";
+          stopCamera();
+        } catch (error) {
+          console.error("Camera access/capture error:", error.name, error.message);
+          status.textContent = `Camera access or capture failed: ${error.name || "Error"} — ${error.message || "Unknown error"}. Check browser camera permissions and try again.`;
+          allowButton.disabled = false;
+          allowButton.textContent = "Try again: capture 5 images";
+          previewContent.hidden = false;
+          video.hidden = true;
+          stopCamera();
+        } finally {
+          capturing = false;
+        }
+      });
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (submitting || capturing) return;
+        if (frames.length !== 5) {
+          status.textContent = "Five images have not been captured. Select the camera button first.";
+          return;
+        }
+        if (!window.confirm("Submit the five captured images to the QRacken awareness-demo server?")) return;
+
+        submitting = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting images…";
+        status.textContent = "Submitting the five images…";
+
+        try {
+          const data = new FormData();
+          data.append("consent_photo", "yes");
+          frames.forEach((blob, index) => data.append("photos", blob, `qracken-frame-${index + 1}.jpg`));
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: data,
+            credentials: "same-origin"
+          });
+          if (!response.ok) throw new Error(`The server rejected the upload (HTTP ${response.status}).`);
+          const resultHtml = await response.text();
+          document.open();
+          document.write(resultHtml);
+          document.close();
+        } catch (error) {
+          console.error("Image upload error:", error);
+          submitting = false;
+          submitButton.disabled = false;
+          submitButton.textContent = "I consent and submit 5 images";
+          status.textContent = `Upload failed: ${error.message}. Confirm that the Flask route accepts five files in the “photos” field.`;
+        }
+      });
+
+      window.addEventListener("pagehide", stopCamera);
+    })();
+  </script>
+</body>
+
+</html>

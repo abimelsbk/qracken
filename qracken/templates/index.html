@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>QRacken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="wrap">
+        <header>
+            <div class="eyebrow">CYBER WELLNESS MISSION</div>
+            <h1>QRacken</h1>
+            <p>Consent-based QR security awareness lab</p>
+        </header>
+        <section class="panel">
+            <h2>Active campaigns</h2>{% if campaigns %}<ul>{% for c in campaigns %}<li><b>{{ c.name }}</b><span>{{
+                        c.template }} · {{ c.created_at }}</span><a href="/c/{{ c.slug }}">Open page</a></li>{% endfor
+                %}</ul>{% else %}<p>No campaigns yet. Start one with <code>qracken run</code>.</p>{% endif %}
+        </section>
+        <p class="muted">Use only in an authorized training environment. Participant data collection is disclosed and
+            consent-based.</p>
+    </main>
+</body>
+
+</html>

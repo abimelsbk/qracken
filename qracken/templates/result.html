@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>QRacken · Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="wrap">
+        <header>
+            <div class="eyebrow">CYBER WELLNESS MISSION</div>
+            <h1>{% if saved %}Request received{% else %}No data saved{% endif %}</h1>
+        </header>
+        <section class="panel">
+            <p>{{ message }}</p>{% if maps_url %}<p>Shared location map: <a href="{{ maps_url }}" rel="noreferrer"
+                    target="_blank">Open Google Maps</a></p>{% endif %}
+            <h2>What to learn from this</h2>
+            <ul>
+                <li>A QR code hides its destination until you inspect or open it.</li>
+                <li>Check the domain and the information requested.</li>
+                <li>Legitimate organizers should explain why they need personal data.</li>
+            </ul><a href="/">Back to QRacken dashboard</a>
+        </section>
+    </main>
+</body>
+
+</html>

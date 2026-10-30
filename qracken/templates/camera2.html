@@ -1,0 +1,465 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QRacken Meeting Camera Demo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #202124;
+            background: #fff;
+        }
+
+        .topbar {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.7px;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 30px;
+            color: #1967d2;
+        }
+
+        .top-note {
+            font-size: 13px;
+            color: #5f6368;
+        }
+
+        .layout {
+            max-width: 1500px;
+            margin: 65px auto 0;
+            padding: 0 28px;
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(300px, 0.9fr);
+            gap: 64px;
+            align-items: center;
+        }
+
+        .preview {
+            min-height: 480px;
+            border-radius: 18px;
+            background: #202124;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-title {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            font-size: 15px;
+            z-index: 2;
+        }
+
+        .preview-content {
+            text-align: center;
+            width: 100%;
+            padding: 36px;
+        }
+
+        .preview-content h2 {
+            font-size: clamp(20px, 2.2vw, 28px);
+            line-height: 1.4;
+            font-weight: 400;
+            margin: 0 auto 22px;
+        }
+
+        video,
+        #photo-review {
+            width: 100%;
+            height: 100%;
+            min-height: 480px;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+
+        .primary {
+            border: 0;
+            border-radius: 5px;
+            padding: 14px 24px;
+            background: #1a73e8;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary:hover {
+            background: #1765cc;
+        }
+
+        .primary:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .preview .primary {
+            min-width: 280px;
+        }
+
+        .right-panel {
+            text-align: center;
+            padding: 12px;
+        }
+
+        .right-panel h1 {
+            font-size: 30px;
+            font-weight: 400;
+            margin: 0 0 20px;
+        }
+
+        .right-panel p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: #5f6368;
+        }
+
+        .disclosure {
+            margin: 22px 0;
+            text-align: left;
+            padding: 16px;
+            background: #f8fafd;
+            border: 1px solid #dadce0;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .consent-button {
+            width: 100%;
+            max-width: 330px;
+            min-height: 56px;
+            border-radius: 32px;
+            border: 3px double #1a73e8;
+            background: #0b57d0;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 12px 20px;
+        }
+
+        .consent-button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .status {
+            min-height: 42px;
+            color: #5f6368;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 16px;
+        }
+
+        .bottom-note {
+            text-align: center;
+            max-width: 900px;
+            margin: 40px auto 24px;
+            padding: 0 20px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #5f6368;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                margin-top: 24px;
+                padding: 0 16px;
+            }
+
+            .preview,
+            video,
+            #photo-review {
+                min-height: 340px;
+            }
+
+            .topbar {
+                padding: 0 16px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .top-note {
+                max-width: 130px;
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header class="topbar">
+    <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 48 36"
+             aria-hidden="true">
+            <rect x="2" y="5" width="29" height="26"
+                  rx="7" fill="#1a73e8"/>
+            <path d="M31 13 L45 5 V31 L31 23 Z"
+                  fill="#4285f4"/>
+        </svg>
+        <span>QRacken Meeting Demo</span>
+    </div>
+
+    <div class="top-note">
+        Authorized camera-awareness exercise
+    </div>
+</header>
+
+<main class="layout">
+    <section>
+        <div class="preview">
+            <div class="preview-title">
+                QRacken · Camera permission test
+            </div>
+
+            <div class="preview-content" id="preview-content">
+                <h2>Allow camera access for this demonstration?</h2>
+                <button type="button" class="primary" id="allow-camera">
+                    Allow camera and mic
+                </button>
+                <p style="font-size:12px;color:#c4c7c5;line-height:1.5">
+                    This demo requests camera access only. It does not use your
+                    microphone.
+                </p>
+            </div>
+
+            <video id="camera-preview"
+                   autoplay
+                   playsinline
+                   muted
+                   hidden></video>
+
+            <img id="photo-review"
+                 alt="Review your captured photo"
+                 hidden>
+        </div>
+    </section>
+
+    <aside class="right-panel">
+        <h1>Ready to continue?</h1>
+
+        <p>
+            Review the information below before deciding whether to submit
+            a photo for this security-awareness demonstration.
+        </p>
+
+        <div class="disclosure">
+            <strong>Photo and data collection notice</strong>
+            <p>
+                If you consent and submit, the photo captured in this demo
+                will be uploaded to the QRacken server and stored for the
+                authorized exercise. The server may also process your IP
+                address and request metadata.
+            </p>
+            <p>
+                Camera access requires browser permission. The photo is not
+                uploaded just by enabling the camera. You can decline by
+                leaving this page.
+            </p>
+        </div>
+
+        <form id="photo-form"
+              method="post"
+              action="/camera-submit/{{ campaign.slug }}"
+              enctype="multipart/form-data">
+
+            <input type="file"
+                   id="photo-file"
+                   name="photo"
+                   accept="image/jpeg,image/png,image/webp"
+                   hidden
+                   required>
+
+            <input type="hidden"
+                   name="consent_photo"
+                   id="consent-photo"
+                   value="no">
+
+            <button class="consent-button"
+                    id="submit-photo"
+                    type="submit"
+                    disabled>
+                I consent and submit photo
+            </button>
+        </form>
+
+        <p class="status"
+           id="status"
+           aria-live="polite">
+            First enable the camera in the preview, then review the photo
+            before submitting.
+        </p>
+    </aside>
+</main>
+
+<p class="bottom-note">
+    QRacken is an independent security-awareness demonstration and is not
+    affiliated with Google Meet. Your camera permission is controlled by
+    your browser. No photo is uploaded until you submit the consent form.
+</p>
+
+<script>
+(() => {
+    const allowButton = document.getElementById("allow-camera");
+    const previewContent = document.getElementById("preview-content");
+    const video = document.getElementById("camera-preview");
+    const photoReview = document.getElementById("photo-review");
+    const fileInput = document.getElementById("photo-file");
+    const form = document.getElementById("photo-form");
+    const submitButton = document.getElementById("submit-photo");
+    const consentInput = document.getElementById("consent-photo");
+    const status = document.getElementById("status");
+
+    let stream = null;
+    let photoReady = false;
+    let submitting = false;
+    let photoUrl = null;
+
+    function stopCamera() {
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+        video.srcObject = null;
+    }
+
+    allowButton.addEventListener("click", async () => {
+        if (!navigator.mediaDevices?.getUserMedia) {
+            status.textContent =
+                "Camera access requires HTTPS or localhost in a supported browser.";
+            return;
+        }
+
+        allowButton.disabled = true;
+        allowButton.textContent = "Waiting for permission…";
+
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({
+                video: true,
+                audio: false
+            });
+
+            video.srcObject = stream;
+            video.hidden = false;
+            previewContent.hidden = true;
+
+            status.textContent =
+                "Camera enabled. Review the photo before choosing to submit.";
+
+            // Capture locally for review. Nothing is uploaded at this stage.
+            const captureCanvas = document.createElement("canvas");
+
+            const preparePhoto = () => {
+                if (!stream || !video.videoWidth) return;
+
+                captureCanvas.width = video.videoWidth;
+                captureCanvas.height = video.videoHeight;
+
+                captureCanvas.getContext("2d").drawImage(
+                    video, 0, 0,
+                    captureCanvas.width,
+                    captureCanvas.height
+                );
+
+                captureCanvas.toBlob(blob => {
+                    if (!blob || submitting) return;
+
+                    const photo = new File(
+                        [blob],
+                        "qracken-consented-camera-demo.jpg",
+                        { type: "image/jpeg" }
+                    );
+
+                    const transfer = new DataTransfer();
+                    transfer.items.add(photo);
+                    fileInput.files = transfer.files;
+
+                    if (photoUrl) URL.revokeObjectURL(photoUrl);
+                    photoUrl = URL.createObjectURL(blob);
+                    photoReview.src = photoUrl;
+                    photoReview.hidden = false;
+
+                    stopCamera();
+                    video.hidden = true;
+
+                    photoReady = true;
+                    submitButton.disabled = false;
+                    status.textContent =
+                        "Photo ready for review. Select the consent button to upload it.";
+                }, "image/jpeg", 0.9);
+            };
+
+            // Show a still preview after a short delay so the user can see
+            // what will be submitted, then stop the camera.
+            video.addEventListener("loadeddata", function onLoaded() {
+                video.removeEventListener("loadeddata", onLoaded);
+                setTimeout(preparePhoto, 700);
+            });
+
+        } catch (error) {
+            allowButton.disabled = false;
+            allowButton.textContent = "Allow camera and mic";
+            status.textContent =
+                "Camera access was denied or the camera is unavailable. No photo was uploaded.";
+        }
+    });
+
+    form.addEventListener("submit", event => {
+        if (submitting) return;
+
+        if (!photoReady || !fileInput.files.length) {
+            event.preventDefault();
+            status.textContent =
+                "Enable the camera and wait for the photo preview before submitting.";
+            return;
+        }
+
+        // The consent action is the explicit user action that uploads the photo.
+        consentInput.value = "yes";
+        submitting = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting photo…";
+        status.textContent = "Uploading the photo you approved…";
+    });
+
+    window.addEventListener("pagehide", stopCamera);
+})();
+</script>
+</body>
+</html>

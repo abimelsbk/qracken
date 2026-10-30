@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Social media awareness mock · QRacken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="wrap">
+        <header>
+            <div class="eyebrow">AUTHORIZED AWARENESS SIMULATION</div>
+            <h1>Social feed safety check</h1>
+            <p>{{ campaign.name }}</p>
+        </header>
+        <section class="panel">
+            <div class="notice"><b>Training mock — not a real social platform</b>
+                <p>This fictional feed is designed to teach social-engineering recognition. It does not imitate a real
+                    brand, accept credentials, or request passwords, OTPs, or recovery codes.</p>
+            </div>
+            <article class="mock-post">
+                <div class="mock-avatar">FS</div>
+                <div>
+                    <h2>FutureSpace Community <small>· fictional demo account</small></h2>
+                    <p><strong>Urgent:</strong> Your account will be restricted in 10 minutes! Scan the QR in this post
+                        to claim a surprise verification badge.</p>
+                    <p class="muted">Training clues: urgency, vague consequences, unexpected verification, and a request
+                        to leave the trusted platform.</p>
+                </div>
+            </article>
+            <form method="post" action="/social-demo/{{ campaign.slug }}" class="actions"><button name="action"
+                    value="inspect" type="submit">Inspect warning signs</button><button name="action" value="report"
+                    type="submit" class="secondary">Report suspicious post</button></form>
+        </section>
+        <section class="panel">
+            <h2>Remember</h2>
+            <ul>
+                <li>Never enter credentials on a page reached through an unexpected post or QR code.</li>
+                <li>Open the official app or type the known website address yourself.</li>
+                <li>Verify account warnings through official channels.</li>
+            </ul><a href="/">Back to QRacken</a>
+        </section>
+    </main>
+</body>
+
+</html>

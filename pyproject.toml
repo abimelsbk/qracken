@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qracken"
+version = "1.0.0"
+description = "Consent-based QR quishing awareness simulation toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "Flask>=3.0",
+  "qrcode[pil]>=7.4",
+  "rich>=13.7"
+]
+
+[project.scripts]
+qracken = "qracken.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["qracken*"]
+
+[tool.setuptools.package-data]
+qracken = ["templates/*.html", "static/*"]

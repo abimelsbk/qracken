@@ -1,0 +1,177 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} · QRacken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="wrap">
+        <header>
+            <div class="eyebrow">CYBER WELLNESS MISSION · AUTHORIZED DEMO</div>
+            <h1>{{ title }}</h1>
+            <p>{{ campaign.name }}</p>
+        </header>
+
+        <section class="panel">
+            <div class="notice">
+                <b>Awareness simulation</b>
+                <p>
+                    This page is part of an authorized QR security exercise.
+                    Never submit passwords, OTPs, payment information, or other secrets.
+                </p>
+            </div>
+
+            <p>{{ lesson }}</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="post"
+                  action="/submit/{{ campaign.slug }}"
+                  id="participant-form">
+
+                <label>
+                    Name
+                    <input name="name"
+                           maxlength="120"
+                           required
+                           autocomplete="name">
+                </label>
+
+                <label>
+                    Email address
+                    <input name="email"
+                           type="email"
+                           maxlength="254"
+                           required
+                           autocomplete="email">
+                </label>
+
+                <div class="notice">
+                    <b>Data collection notice</b>
+                    <p>
+                        If you agree and submit, QRacken will save the name and
+                        email address you enter. The server may record your IP
+                        address and process device and browser information.
+                        Your device's GPS location will be requested through
+                        your browser and included only if you grant permission.
+                    </p>
+                    <p>
+                        Review this notice before proceeding. Do not enter
+                        real personal information if you do not wish to share it.
+                    </p>
+                </div>
+
+                <input type="hidden" name="consent_data" value="yes">
+                <input type="hidden" name="consent_ip" value="yes">
+                <input type="hidden" name="consent_location" value="no">
+                <input type="hidden" name="latitude" id="latitude">
+                <input type="hidden" name="longitude" id="longitude">
+
+                <p id="location-status"
+                   class="muted"
+                   aria-live="polite"></p>
+
+                <button type="submit" id="consent-submit">
+                    Share Location, I Consent and Submit
+                </button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Before you scan</h2>
+            <ul>
+                <li>Preview the destination URL where possible.</li>
+                <li>Be cautious of urgency and unexpected certificate or meeting notices.</li>
+                <li>Verify unusual requests through a known, separate channel.</li>
+            </ul>
+        </section>
+
+        <p class="muted">
+            QRacken is an awareness tool. Browser permission is required for GPS
+            coordinates. If location access is denied or unavailable, the form
+            can still be submitted without coordinates.
+        </p>
+    </main>
+
+    <script>
+        const form = document.getElementById("participant-form");
+        const status = document.getElementById("location-status");
+        const button = document.getElementById("consent-submit");
+
+        const locationConsent = document.querySelector(
+            '[name="consent_location"]'
+        );
+
+        let submitting = false;
+
+        form.addEventListener("submit", function (event) {
+            if (submitting) {
+                return;
+            }
+
+            event.preventDefault();
+
+            // Native form validation occurs before the submit event.
+            if (!navigator.geolocation || !window.isSecureContext) {
+                status.textContent =
+                    "GPS is unavailable in this browser context. Submitting without coordinates.";
+                submitForm();
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Requesting location…";
+            status.textContent =
+                "Respond to the browser's location permission prompt.";
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    document.getElementById("latitude").value =
+                        position.coords.latitude;
+
+                    document.getElementById("longitude").value =
+                        position.coords.longitude;
+
+                    locationConsent.value = "yes";
+
+                    status.textContent =
+                        "Location received. Submitting your form…";
+
+                    submitForm();
+                },
+                function (error) {
+                    locationConsent.value = "no";
+
+                    const messages = {
+                        1: "Location permission was denied.",
+                        2: "Your device could not determine its location.",
+                        3: "The location request timed out."
+                    };
+
+                    status.textContent =
+                        (messages[error.code] || "Location is unavailable.") +
+                        " Submitting without GPS coordinates.";
+
+                    submitForm();
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 20000,
+                    maximumAge: 0
+                }
+            );
+        });
+
+        function submitForm() {
+            submitting = true;
+            form.requestSubmit();
+        }
+    </script>
+</body>
+</html>

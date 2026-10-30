@@ -1,0 +1,47 @@
+campaign_slug,event_type,created_at,participant_name,participant_email,os_family,browser_family,ip_address,latitude,longitude,consent_ip,consent_location,notes
+certificate-20782275,scan,2026-10-15T04:50:44+00:00,,,,,,,,0,0,
+certificate-20782275,scan,2026-10-15T04:52:34+00:00,,,,,,,,0,0,
+certificate-20782275,submission,2026-10-15T04:53:04+00:00,ABIMEL S B KULUMALA,abimelsbkulumala@gmail.com,Windows,Chrome,127.0.0.1,10.01450269,76.60272014,1,1,participant consented to data collection
+certificate-20782275,scan,2026-10-15T04:54:23+00:00,,,,,,,,0,0,
+certificate-fef7ec56,scan,2026-10-15T05:11:21+00:00,,,,,,,,0,0,
+certificate-fef7ec56,submission,2026-10-15T05:11:52+00:00,kjnnkjbkj,khjbjhbjkhbjkhbjkhbjkhb@jnjn.jbhb,Windows,Edge,192.168.220.49,,,1,0,participant consented to data collection
+certificate-ed64d337,scan,2026-10-15T06:17:49+00:00,,,,,,,,0,0,
+certificate-7b301385,scan,2026-10-15T06:24:04+00:00,,,,,,,,0,0,
+certificate-7b301385,submission,2026-10-15T06:25:18+00:00,jn jh jh jh,h@h.a,Windows,Edge,127.0.0.1,10.01447974,76.6027447,1,1,participant consented to data collection
+certificate-62048b51,scan,2026-10-15T06:31:34+00:00,,,,,,,,0,0,
+certificate-62048b51,submission,2026-10-15T06:31:49+00:00,Abimel S B kulumala,abimelsbkulumala@gmail.com,Android,Chrome,127.0.0.1,,,1,0,participant consented to data collection
+certificate-5e64c4dd,scan,2026-10-15T08:24:54+00:00,,,,,,,,0,0,
+camera-068415d9,scan,2026-10-15T08:25:39+00:00,,,,,,,,0,0,
+camera-068415d9,scan,2026-10-15T08:29:24+00:00,,,,,,,,0,0,
+socialmock-f95c0e58,scan,2026-10-15T08:33:07+00:00,,,,,,,,0,0,
+socialmock-a5994208,scan,2026-10-15T09:22:41+00:00,,,,,,,,0,0,
+socialmock-a5994208,scan,2026-10-15T09:22:50+00:00,,,,,,,,0,0,
+certificate-d81dfc88,scan,2026-10-15T10:07:34+00:00,,,,,,,,0,0,
+certificate-d81dfc88,scan,2026-10-15T10:10:31+00:00,,,,,,,,0,0,
+certificate-9419bb23,scan,2026-10-15T10:19:22+00:00,,,,,,,,0,0,
+certificate-9419bb23,submission,2026-10-15T10:20:13+00:00,ygguygyguyh,hjbjhvjgvjgvhjgvhjgv@hguygh.hffyt,Windows,Edge,127.0.0.1,,,1,0,participant consented to data collection
+certificate-acca60f5,scan,2026-10-15T10:22:21+00:00,,,,,,,,0,0,
+certificate-acca60f5,submission,2026-10-15T10:22:45+00:00,Sample test,abimelsbkulumala@gmail.com,Android,Chrome,127.0.0.1,,,1,0,participant consented to data collection
+certificate-acca60f5,scan,2026-10-15T10:23:00+00:00,,,,,,,,0,0,
+certificate-acca60f5,submission,2026-10-15T10:23:15+00:00,Test 2 abi,abi@bi.bi,Android,Chrome,127.0.0.1,,,1,0,participant consented to data collection
+certificate-5732f6a8,scan,2026-10-15T10:30:58+00:00,,,,,,,,0,0,
+certificate-5732f6a8,submission,2026-10-15T10:31:29+00:00,test 8881,cozmekcyb@gmail.com,Windows,Edge,127.0.0.1,10.0144911,76.60270384,1,1,participant consented to data collection
+certificate-5732f6a8,scan,2026-10-15T10:32:31+00:00,,,,,,,,0,0,
+certificate-5732f6a8,submission,2026-10-15T10:33:11+00:00,Abi2 test,a@a.a,Android,Chrome,127.0.0.1,,,1,0,participant consented to data collection
+camera-6d039f4f,scan,2026-10-15T10:36:54+00:00,,,,,,,,0,0,
+camera-6d039f4f,scan,2026-10-15T10:38:36+00:00,,,,,,,,0,0,
+camera-c647e769,scan,2026-10-15T10:52:38+00:00,,,,,,,,0,0,
+camera-c647e769,camera_capture,2026-10-15T10:53:00+00:00,,,,,,,,0,0,consented photo saved: camera-c647e769-0ee82fe955e64ad5be815df2e497dce5.jpg
+camera-c647e769,scan,2026-10-15T10:54:42+00:00,,,,,,,,0,0,
+camera-c647e769,camera_capture,2026-10-15T10:55:04+00:00,,,,,,,,0,0,consented photo saved: camera-c647e769-05841aca376e4b729ec362542916e7c8.jpg
+camera-c9f305d3,scan,2026-10-15T11:25:53+00:00,,,,,,,,0,0,
+camera-051b2a1f,scan,2026-10-17T10:51:07+00:00,,,,,,,,0,0,
+certificate-77026abc,scan,2026-10-26T15:13:58+00:00,,,,,,,,0,0,
+certificate-77026abc,scan,2026-10-26T15:15:08+00:00,,,,,,,,0,0,
+certificate-77026abc,scan,2026-10-26T15:15:08+00:00,,,,,,,,0,0,
+certificate-77026abc,scan,2026-10-26T15:15:16+00:00,,,,,,,,0,0,
+certificate-77026abc,submission,2026-10-26T15:15:18+00:00,Anfal Riyas,anfalriyas54@gmail.com,iOS,Safari,127.0.0.1,,,1,0,participant consented to data collection
+certificate-77026abc,scan,2026-10-26T15:15:40+00:00,,,,,,,,0,0,
+certificate-77026abc,submission,2026-10-26T15:15:51+00:00,Anfal Riyas,anfalriyas54@gmail.com,iOS,Safari,127.0.0.1,,,1,0,participant consented to data collection
+certificate-77026abc,scan,2026-10-26T15:15:55+00:00,,,,,,,,0,0,
+certificate-77026abc,submission,2026-10-26T15:15:59+00:00,Anfal Riyas,anfalriyas54@gmail.com,iOS,Safari,127.0.0.1,,,1,0,participant consented to data collection
