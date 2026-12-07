@@ -10,8 +10,19 @@
   },
   "detail": {
     "contributors": [],
-    "diagrams": [],
-    "diagramTop": 0,
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "New CIA-DIE diagrhbuham",
+        "diagramType": "CIADIE",
+        "placeholder": "New CIA-DIE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.die.jpg",
+        "version": "2.6.2",
+        "cells": [],
+        "description": "jhbuhbuhbhb"
+      }
+    ],
+    "diagramTop": 1,
     "reviewer": "hbuhhuyg",
     "threatTop": 0
   }
